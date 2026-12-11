@@ -52,6 +52,20 @@ ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar" \
 ./scripts/build.sh
 ```
 
+## GitHub Actions 自动构建 Release
+
+仓库自带 `.github/workflows/release.yml`：
+
+- 推送 `v*` 标签（例如 `v3.2`）→ 自动构建 APK、生成 `SHA256SUMS.txt`、创建 GitHub Release 并上传附件。
+- 在 Actions 页面手动 `workflow_dispatch` → 只构建 APK 并上传为 Artifact，不创建 Release。
+
+```bash
+git tag v3.2
+git push origin v3.2
+```
+
+Release 使用的签名文件是仓库内的公开测试发布密钥 `signing/aima-release.p12`（密码见 `scripts/build.sh`）。它只用于保证同一仓库的 APK 可以覆盖升级，不是敏感密钥；如果要在正式商店发布，请换成自己的私有签名。
+
 ## 安装
 
 1. 安装 `dist/AimaTweak-LSP-*.apk`。

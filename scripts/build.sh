@@ -66,13 +66,17 @@ echo "[5/6] align"
 "$BUILD_TOOLS/zipalign" -f -p 4 "$BUILD/base.apk" "$BUILD/aligned.apk"
 
 echo "[6/6] sign"
-KEYSTORE="$BUILD/debug.keystore"
+# Public release key for reproducible side-load updates. It is not a secret.
+KEYSTORE="${KEYSTORE:-$ROOT/signing/aima-release.p12}"
+STORE_PASS="${KEYSTORE_PASSWORD:-aima-release-pass}"
+KEY_PASS="${KEYSTORE_KEY_PASSWORD:-$STORE_PASS}"
 if [[ ! -f "$KEYSTORE" ]]; then
-  "$KEYTOOL" -genkeypair -keystore "$KEYSTORE" -alias aima \
-    -storepass aimapass -keypass aimapass -keyalg RSA -keysize 2048 \
+  mkdir -p "$(dirname "$KEYSTORE")"
+  "$KEYTOOL" -genkeypair -storetype PKCS12 -keystore "$KEYSTORE" -alias aima \
+    -storepass "$STORE_PASS" -keypass "$KEY_PASS" -keyalg RSA -keysize 2048 \
     -validity 10000 -dname "CN=AimaTweak, OU=AimaTweak, O=AimaTweak, C=CN" >/dev/null 2>&1
 fi
-"$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-pass pass:aimapass \
-  --key-pass pass:aimapass --out "$DIST/AimaTweak-LSP-$VERSION_NAME.apk" "$BUILD/aligned.apk"
+"$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-pass "pass:$STORE_PASS" \
+  --key-pass "pass:$KEY_PASS" --out "$DIST/AimaTweak-LSP-$VERSION_NAME.apk" "$BUILD/aligned.apk"
 "$BUILD_TOOLS/apksigner" verify "$DIST/AimaTweak-LSP-$VERSION_NAME.apk"
 echo "Built: $DIST/AimaTweak-LSP-$VERSION_NAME.apk"
