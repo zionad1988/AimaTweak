@@ -37,7 +37,7 @@ jobs:
           "$SDKMANAGER" --install "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build module APK
-        run: ./scripts/build.sh
+        run: bash scripts/build.sh
 
       - name: Generate checksums
         run: |
