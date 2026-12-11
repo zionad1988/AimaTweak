@@ -1,0 +1,18 @@
+# Build output
+build/
+dist/
+*.apk
+*.idsig
+*.aab
+*.keystore
+*.jks
+
+# Do not commit proprietary application libraries
+module/native/
+module/lib/
+libapp.so
+
+# Python
+__pycache__/
+*.pyc
+.venv/

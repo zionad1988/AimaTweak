@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.aima.tweak"
+    android:versionCode="17"
+    android:versionName="3.2">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="31" />
+    <application
+        android:allowBackup="false"
+        android:extractNativeLibs="true"
+        android:label="@string/module_name">
+        <meta-data android:name="xposedmodule" android:value="true" />
+        <meta-data android:name="xposeddescription"
+            android:value="爱玛出行 5.9.6 精简：仅保留“爱车/我的”，并保持蓝牙钥匙后台在线，长按车辆开关即可启动。" />
+        <meta-data android:name="xposedminversion" android:value="82" />
+        <meta-data android:name="xposedscope" android:resource="@array/xposedscope" />
+    </application>
+</manifest>
