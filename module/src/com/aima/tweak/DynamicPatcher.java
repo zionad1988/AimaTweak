@@ -89,21 +89,29 @@ final class DynamicPatcher {
                 return null;
             }
 
+            // Sensor-unlock capability gates are independent of the tab layout.
+            // Apply them first; if the tab patterns later fail for a new build,
+            // the sensor-only patch is still usable.
+            boolean sensorPatched = SensorPatcher.apply(data);
+
             int[] positions = new int[PatchPatterns.ALL.length];
             int[] patchValues = new int[PatchPatterns.ALL.length];
+            boolean tabPatched = true;
             for (int i = 0; i < PatchPatterns.ALL.length; i++) {
                 PatchPatterns.P p = PatchPatterns.ALL[i];
                 int pos = findUnique(data, p);
                 if (pos < 0) {
                     Module.log("dynamic patch: pattern " + i + " not unique/found");
-                    return null;
+                    tabPatched = false;
+                    break;
                 }
                 int cur = readInt(data, pos);
                 if ((cur & p.origMask) != (p.orig & p.origMask)
                         && (cur & p.origMask) != (p.patched & p.origMask)) {
                     Module.log("dynamic patch: site " + i + " unexpected bytes 0x"
                             + Integer.toHexString(cur));
-                    return null;
+                    tabPatched = false;
+                    break;
                 }
                 positions[i] = pos;
                 patchValues[i] = p.patched;
@@ -122,13 +130,19 @@ final class DynamicPatcher {
                             + Integer.toHexString(imm12));
                 }
             }
-            if (!saneLayout(data, positions)) {
+            if (tabPatched && !saneLayout(data, positions)) {
                 Module.log("dynamic patch: matched sites are not in a sane layout");
-                return null;
+                tabPatched = false;
             }
-
-            for (int i = 0; i < PatchPatterns.ALL.length; i++) {
-                writeInt(data, positions[i], patchValues[i]);
+            if (tabPatched) {
+                for (int i = 0; i < PatchPatterns.ALL.length; i++) {
+                    writeInt(data, positions[i], patchValues[i]);
+                }
+                Module.log("dynamic patch: tabs -> 2 entries");
+            }
+            if (!tabPatched && !sensorPatched) {
+                Module.log("dynamic patch: no usable patch for this build");
+                return null;
             }
 
             // Atomic-ish replace.

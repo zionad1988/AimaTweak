@@ -82,7 +82,20 @@ both standard and reduced LSPosed builds.
 - Increase FastBle retry count/connect timeout via reflection.
 - Unbind/vehicle-switch (`clearBLE`, `unpair`, `other`) detaches the watchdog.
 
-## 6. Limitations
+## 6. Sensor-unlock force gates
+
+For 3.3+ three additional Dart `bl` calls that normally return a vehicle-config
+bool are replaced with `mov x0,#0x20` (Dart true):
+
+- `_autoUnlockWidget` visibility gate;
+- `VehicleSingleFunctionSupportWidget` child for `customDistance`;
+- `HomePreviewViewExtension.isSupportSensor` map closure.
+
+This only removes the UI/config gates. If the vehicle firmware does not expose the
+relevant BLE service, the switch may still fail. The sensor patch is independent:
+if its signatures do not match, only the tab patch is applied.
+
+## 7. Limitations
 
 - The tab patch depends on the compiled Dart structure. If a new app version changes
   the tab code, the masked signatures will not match (safe skip), and the patterns must
