@@ -29,7 +29,7 @@ import java.util.zip.ZipFile;
 final class DynamicPatcher {
     private static final String TAG = "AimaTweak";
     private static final String LIB_ENTRY = "lib/arm64-v8a/libapp.so";
-    private static final String PATTERN_VERSION = "1";
+    private static final String PATTERN_VERSION = "3";
     private static final long FAIL_COOLDOWN_MS = 24L * 60 * 60 * 1000;
 
     private DynamicPatcher() {}

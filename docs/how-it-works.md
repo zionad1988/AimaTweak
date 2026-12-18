@@ -84,7 +84,7 @@ both standard and reduced LSPosed builds.
 
 ## 6. Sensor-unlock force gates
 
-For 3.3+ three additional Dart `bl` calls that normally return a vehicle-config
+For 3.4+ three additional Dart `bl` calls that normally return a vehicle-config
 bool are replaced with `mov x0,#0x20` (Dart true):
 
 - `_autoUnlockWidget` visibility gate;

@@ -100,7 +100,7 @@ tools/gen_patterns.py       从 libapp.so 生成 PatchPatterns.java
 docs/how-it-works.md        原理、补丁点、兼容层说明
 ```
 
-## 感应解锁强制入口（3.3+）
+## 感应解锁强制入口（3.4+）
 
 模块会尝试把三个 Dart 能力判断改为 `true`：
 
